@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard Admin - Disign</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #39638d;
+      --primary-dark: #2d4f6e;
+      --primary-light: #e6f0f9;
+      --secondary: #6c757d;
+      --success: #28a745;
+      --danger: #dc3545;
+      --warning: #ffc107;
+      --info: #17a2b8;
+      --light: #f8f9fa;
+      --dark: #343a40;
+      --muted: #6b7280;
+      --bg: #f4f6f8;
+      --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Roboto', sans-serif;
+      background: var(--bg);
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .app {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      background: var(--primary);
+      color: white;
+      padding: 20px 0;
+      transition: var(--transition);
+      box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+      position: relative;
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 20px 20px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      margin-right: 12px;
+    }
+
+    .brand-text {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .nav {
+      padding: 0 15px;
+    }
+
+    .nav a {
+      display: flex;
+      align-items: center;
+      padding: 12px 15px;
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      border-radius: 6px;
+      margin-bottom: 5px;
+      transition: var(--transition);
+    }
+
+    .nav a i {
+      margin-right: 12px;
+      width: 20px;
+      text-align: center;
+    }
+
+    .nav a:hover, .nav a.active {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    /* Topbar */
+    .topbar {
+      height: 70px;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 25px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .page-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .profile-dropdown {
+      position: relative;
+    }
+
+    .profile-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px 12px;
+      border-radius: 30px;
+      transition: var(--transition);
+    }
+
+    .profile-btn:hover {
+      background: var(--primary-light);
+    }
+
+    .profile-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dropdown {
+      position: absolute;
+      right: 0;
+      top: 50px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: var(--card-shadow);
+      min-width: 240px;
+      display: none;
+      overflow: hidden;
+      z-index: 50;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .dropdown .item {
+      padding: 12px 15px;
+      border-bottom: 1px solid #eee;
+      font-size: 14px;
+      color: #111;
+    }
+
+    .dropdown .item:first-child {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .dropdown .item:last-child {
+      border-bottom: none;
+    }
+
+    .profile-dropdown:hover .dropdown {
+      display: block;
+    }
+
+    /* Content Layout */
+    .content {
+      flex: 1;
+      padding: 25px;
+      display: flex;
+      gap: 25px;
+    }
+
+    .left-col {
+      flex: 2;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .right-col {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    /* Cards */
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Tables */
+    .table-responsive {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    table th, table td {
+      padding: 12px 15px;
+      text-align: left;
+      vertical-align: middle;
+      border-bottom: 1px solid #eee;
+    }
+
+    table th {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    table tr:hover td {
+      background: #f9f9f9;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn i {
+      font-size: 12px;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: white;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #ddd;
+    }
+
+    /* Summary Cards */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 15px;
+      background: #f9f9f9;
+      border-radius: 8px;
+    }
+
+    .summary-item strong {
+      font-size: 18px;
+      color: var(--primary);
+    }
+
+    /* Activity List */
+    .activity-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .activity-item {
+      padding: 12px;
+      border-radius: 8px;
+      background: #f9f9f9;
+      border-left: 3px solid var(--primary);
+      font-size: 13px;
+    }
+
+    .activity-item .time {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .content {
+        flex-direction: column;
+      }
+      
+      .right-col {
+        min-width: 100%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 70px;
+        overflow: hidden;
+      }
+      
+      .brand-text, .nav-text {
+        display: none;
+      }
+      
+      .brand {
+        justify-content: center;
+        padding: 0 0 20px;
+      }
+      
+      .brand-logo {
+        margin-right: 0;
+      }
+      
+      .nav a {
+        justify-content: center;
+      }
+      
+      .nav a i {
+        margin-right: 0;
+        font-size: 18px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .topbar {
+        padding: 0 15px;
+      }
+      
+      .content {
+        padding: 15px;
+      }
+      
+      .card {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="icon.png" alt="Logo" class="brand-logo">
+      <span class="brand-text">Disign</span>
+    </div>
+    <nav class="nav">
+      <a href="dashboard.html" class="active">
+        <i class="fas fa-tachometer-alt"></i>
+        <span class="nav-text">Dashboard</span>
+      </a>
+      <a href="users.html">
+        <i class="fas fa-users"></i>
+        <span class="nav-text">Manajemen User</span>
+      </a>
+      <a href="certificates.html">
+        <i class="fas fa-certificate"></i>
+        <span class="nav-text">Manajemen Sertifikat</span>
+      </a>
+      <!--<a href="signatures.html">
+        <i class="fas fa-signature"></i>
+        <span class="nav-text">Manajemen Tanda Tangan</span>
+      </a>-->
+      <a href="settings.html">
+        <i class="fas fa-cog"></i>
+        <span class="nav-text">Pengaturan</span>
+      </a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="page-title">Dashboard Admin</div>
+      <div class="profile-dropdown">
+        <button class="profile-btn" id="profileBtn">
+          <span class="profile-avatar" id="avatarEl">A</span>
+          <span id="adminName">Admin</span>
+          <i class="fas fa-chevron-down"></i>
+        </button>
+
+        <div class="dropdown" id="profileDropdown">
+          <div class="item"><strong id="adminEmail">admin@example.com</strong></div>
+          <div class="item">Role: <span id="adminRole">admin</span></div>
+          <div class="item">
+            <button class="btn btn-danger" id="logoutBtn" style="width:100%;">
+              <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="left-col">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Daftar Revoke Requests (Pending)</h3>
+          </div>
+          <div class="table-responsive">
+            <table id="revokeTable">
+              <thead>
+                <tr>
+                  <th>Waktu</th>
+                  <th>User</th>
+                  <th>Cert SN / ID</th>
+                  <th>Reason</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="5" style="text-align:center; padding:22px;color:var(--muted)">Memuat data...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Riwayat Aktivitas Terakhir</h3>
+          </div>
+          <div id="activityHistory" style="max-height:400px; overflow:auto;">
+            <p style="color:var(--muted);text-align:center;padding:20px;">Memuat aktivitas...</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="right-col">
+        <div class="card">
+          <div class="card-header">
+            <h4 class="card-title">Ringkasan Sistem</h4>
+          </div>
+          <div class="summary-grid">
+            <div class="summary-item">
+              <span>Jumlah User</span>
+              <strong id="countUsers">0</strong>
+            </div>
+            <div class="summary-item">
+              <span>Jumlah Sertifikat</span>
+              <strong id="countCerts">0</strong>
+            </div>
+            <div class="summary-item">
+              <span>Pending Revoke</span>
+              <strong id="countRevokes">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:25px;">
+          <div class="card-header">
+            <h4 class="card-title">Aktivitas Terbaru</h4>
+          </div>
+          <div class="activity-list" id="activityList">
+            <div class="activity-item">
+              <div class="time">Memuat...</div>
+              <div class="text">Sistem sedang memuat data aktivitas</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+</div>
+
+<!-- Firebase SDK v8 -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+<!-- pastikan file js/firebase.js berisi firebase.initializeApp({...}) -->
+<script src="js/firebase.js"></script>
+
+<script>
+  // util timestamp -> ISO local string
+  function nowISO(){ return new Date().toISOString(); }
+  function fmtShort(dtISO){
+    try { const d=new Date(dtISO); return d.toLocaleString(); } catch(e){ return dtISO; }
+  }
+
+  // elements
+  const countUsersEl = document.getElementById('countUsers');
+  const countCertsEl = document.getElementById('countCerts');
+  const countRevokesEl = document.getElementById('countRevokes');
+  const revokeTableBody = document.querySelector('#revokeTable tbody');
+  const activityListEl = document.getElementById('activityList');
+  const activityHistoryEl = document.getElementById('activityHistory');
+  const adminNameEl = document.getElementById('adminName');
+  const adminEmailEl = document.getElementById('adminEmail');
+  const adminRoleEl = document.getElementById('adminRole');
+  const avatarEl = document.getElementById('avatarEl');
+  const logoutBtn = document.getElementById('logoutBtn');
+
+  // DB refs
+  const db = firebase.database();
+  const usersRef = db.ref('users');
+  const certsRef = db.ref('certificates');
+  const revokesRef = db.ref('revoke_requests');
+  const aktivitasRef = db.ref('aktivitas');
+  const notifsRef = db.ref('notifications');
+
+  // Logout handler
+  logoutBtn.addEventListener('click', () => {
+    if (confirm('Apakah Anda yakin ingin logout?')) {
+      firebase.auth().signOut().then(() => {
+        console.log('Logout berhasil');
+        window.location.href = 'index.html';
+      }).catch((error) => {
+        console.error('Error saat logout:', error);
+        alert('Terjadi kesalahan saat logout. Silakan coba lagi.');
+      });
+    }
+  });
+
+  // Auth + role check
+  firebase.auth().onAuthStateChanged(async (user) => {
+    if (!user) {
+      console.log('User tidak terautentikasi, redirect ke login');
+      window.location.href = 'index.html';
+      return;
+    }
+
+    try {
+      // tampilkan info admin (email, name, role jika ada)
+      const displayName = user.displayName || (user.email ? user.email.split('@')[0] : 'Admin');
+      const email = user.email || 'No Email';
+      
+      adminNameEl.textContent = displayName;
+      adminEmailEl.textContent = email;
+      avatarEl.textContent = displayName.charAt(0).toUpperCase();
+
+      // fetch user profile in RTDB to get role
+      try {
+        const snapshot = await usersRef.child(user.uid).once('value');
+        const profile = snapshot.val();
+        if (profile && profile.role) {
+          adminRoleEl.textContent = profile.role;
+        } else {
+          adminRoleEl.textContent = 'admin';
+        }
+      } catch (e) {
+        console.warn('Tidak bisa membaca profile dari RTDB:', e);
+        adminRoleEl.textContent = 'admin'; // fallback role
+      }
+
+      // start listeners once authenticated
+      listenCounts();
+      listenRevokes();
+      
+    } catch (error) {
+      console.error('Error saat memuat data admin:', error);
+      alert('Terjadi kesalahan saat memuat data admin');
+    }
+  });
+
+  // realtime counts
+  function listenCounts(){
+    usersRef.on('value', snap => countUsersEl.textContent = snap.numChildren());
+    certsRef.on('value', snap => countCertsEl.textContent = snap.numChildren());
+    revokesRef.orderByChild('status').equalTo('pending').on('value', snap => countRevokesEl.textContent = snap.numChildren());
+  }
+
+  // listen revoke requests (pending), order by requested_at desc
+  function listenRevokes(){
+    revokesRef.orderByChild('requested_at').limitToLast(100).on('value', snap => {
+      const rows = [];
+      snap.forEach(child => {
+        const v = child.val();
+        const id = child.key;
+        if (v.status === 'pending') rows.push({ id, ...v });
+      });
+
+      // sort desc by requested_at
+      rows.sort((a,b)=> (b.requested_at||'').localeCompare(a.requested_at||''));
+      renderRevokes(rows);
+    });
+  }
+
+  function renderRevokes(rows){
+    revokeTableBody.innerHTML = '';
+    if (!rows.length){
+      revokeTableBody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:18px;color:var(--muted)">Tidak ada permintaan revoke pending.</td></tr>';
+      return;
+    }
+    rows.forEach(r => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${fmtShort(r.requested_at||r.timestamp||'')}</td>
+        <td>${r.user_id || r.user_name || '—'}</td>
+        <td>${r.cert_id || r.serial_number || '—'}</td>
+        <td style="max-width:260px;word-break:break-word">${(r.reason||'—')}</td>
+        <td style="white-space:nowrap">
+          <button class="btn btn-primary btn-sm" onclick="viewEvidence('${r.evidence_url||''}')">
+            <i class="fas fa-eye"></i> View
+          </button>
+          <button class="btn btn-success btn-sm" onclick="approveRevoke('${r.id||r.key||r.cert_id}', '${r.id||r.key||''}')">
+            <i class="fas fa-check"></i> Approve
+          </button>
+          <button class="btn btn-danger btn-sm" onclick="rejectRevoke('${r.id||r.key||r.cert_id}', '${r.id||r.key||''}')">
+            <i class="fas fa-times"></i> Reject
+          </button>
+        </td>
+      `;
+      revokeTableBody.appendChild(tr);
+    });
+  }
+
+  // open evidence (if any)
+  window.viewEvidence = function(url){
+    if (!url) return alert('Tidak ada bukti terlampir.');
+    window.open(url, '_blank');
+  };
+
+  // Approve / Reject functions
+  window.approveRevoke = function(key){
+    if (!key) return alert('Key revoke tidak ditemukan.');
+    if (!confirm('Setujui permintaan revoke ini?')) return;
+
+    const revokePath = revokesRef.child(key);
+    revokePath.once('value').then(snap=>{
+      const data = snap.val();
+      if (!data) return alert('Data revoke tidak ada.');
+      
+      revokePath.update({ 
+        status:'approved', 
+        processed_at: nowISO(), 
+        processed_by: firebase.auth().currentUser.uid 
+      });
+
+      // update certificate status -> mark revoked
+      const certId = data.cert_id;
+      if (certId) {
+        certsRef.child(certId).update({ 
+          status:'revoked', 
+          is_revoked:true, 
+          revoked_at: nowISO() 
+        }).catch(err => console.error('Gagal update certificate:', err));
+      }
+
+      // push notification to user
+      const notif = {
+        to: data.user_id || null,
+        title: 'Revoke Request Approved',
+        message: `Permintaan revoke sertifikat ${data.cert_id||data.serial_number||''} disetujui oleh admin.`,
+        created_at: nowISO(),
+        read: false
+      };
+      notifsRef.push(notif);
+
+      // add aktivitas
+      aktivitasRef.push({
+        text: `Approve revoke request for cert ${data.cert_id||data.serial_number||''}`,
+        timestamp: nowISO(),
+        user: firebase.auth().currentUser.email||'admin',
+        type: 'approve'
+      });
+
+      alert('Permintaan revoke disetujui.');
+    });
+  };
+
+  window.rejectRevoke = function(key){
+    if (!key) return alert('Key revoke tidak ditemukan.');
+    if (!confirm('Tolak permintaan revoke ini?')) return;
+
+    const revokePath = revokesRef.child(key);
+    revokePath.once('value').then(snap=>{
+      const data = snap.val();
+      if (!data) return alert('Data revoke tidak ada.');
+
+      revokePath.update({ 
+        status:'rejected', 
+        processed_at: nowISO(), 
+        processed_by: firebase.auth().currentUser.uid 
+      });
+
+      // push notification to user
+      const notif = {
+        to: data.user_id || null,
+        title: 'Revoke Request Rejected',
+        message: `Permintaan revoke sertifikat ${data.cert_id||data.serial_number||''} ditolak oleh admin.`,
+        created_at: nowISO(),
+        read: false
+      };
+      notifsRef.push(notif);
+
+      aktivitasRef.push({
+        text: `Reject revoke request for cert ${data.cert_id||data.serial_number||''}`,
+        timestamp: nowISO(),
+        user: firebase.auth().currentUser.email||'admin',
+        type: 'reject'
+      });
+
+      alert('Permintaan revoke ditolak.');
+    });
+  };
+
+  // listen aktivitas (latest 50)
+  function listenActivity(){
+    aktivitasRef.limitToLast(50).on('value', snap=>{
+      const list = [];
+      snap.forEach(child=>{
+        list.push({ key:child.key, ...child.val() });
+      });
+      // newest first
+      list.sort((a,b)=> (b.timestamp||'').localeCompare(a.timestamp||''));
+      renderActivity(list);
+    });
+  }
+
+  function renderActivity(list){
+    // right-side small list
+    activityListEl.innerHTML = '';
+    if (!list.length) {
+      activityListEl.innerHTML = '<div class="activity-item"><div class="time">Tidak ada aktivitas</div></div>';
+    } else {
+      list.slice(0,8).forEach(it=>{
+        const el = document.createElement('div');
+        el.className = 'activity-item';
+        el.innerHTML = `
+          <div class="time">${fmtShort(it.timestamp||it.created_at||'')}</div>
+          <div class="text">${it.text||it.message||'—'}</div>
+        `;
+        activityListEl.appendChild(el);
+      });
+    }
+
+    // main history (longer)
+    activityHistoryEl.innerHTML = '';
+    if (!list.length) {
+      activityHistoryEl.innerHTML = '<p style="color:var(--muted);text-align:center;padding:20px;">Belum ada aktivitas</p>';
+    } else {
+      list.forEach(it=>{
+        const d = document.createElement('div');
+        d.style.padding='12px';
+        d.style.borderBottom='1px solid #eee';
+        d.style.display='flex';
+        d.style.gap='12px';
+        d.innerHTML = `
+          <div style="min-width:120px;font-size:13px;color:var(--muted)">${fmtShort(it.timestamp||it.created_at||'')}</div>
+          <div style="flex:1">
+            <div style="font-size:14px;margin-bottom:4px">${it.text||it.message||''}</div>
+            <div style="font-size:12px;color:var(--muted)">Oleh: ${it.user||'System'}</div>
+          </div>
+        `;
+        activityHistoryEl.appendChild(d);
+      });
+    }
+  }
+
+  // Optional: if the revoke requests created from device don't include user name, try to map user_id -> name for display
+  const userCache = {};
+  usersRef.on('value', snap=>{
+    snap.forEach(c=>{
+      const uid = c.key; const u = c.val();
+      userCache[uid] = u;
+    });
+  });
+</script>
+</body>
+</html>

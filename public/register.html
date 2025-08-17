@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register Admin</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f7fa;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: #333;
+    }
+    
+    .register-container {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      width: 400px;
+      padding: 40px;
+      text-align: center;
+    }
+    
+    .logo {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 20px;
+    }
+    
+    h2 {
+      color: #39638d;
+      margin-bottom: 30px;
+      font-size: 24px;
+    }
+    
+    .input-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #39638d;
+      font-weight: 600;
+    }
+    
+    input {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 16px;
+      box-sizing: border-box;
+      transition: border 0.3s;
+    }
+    
+    input:focus {
+      border-color: #39638d;
+      outline: none;
+    }
+    
+    button {
+      background-color: #39638d;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      width: 100%;
+      transition: background-color 0.3s;
+      margin-top: 10px;
+    }
+    
+    button:hover {
+      background-color: #2d4f6e;
+    }
+    
+    #message {
+      margin: 15px 0;
+      font-size: 14px;
+      min-height: 20px;
+      padding: 10px;
+      border-radius: 5px;
+    }
+    
+    .error-message {
+      color: #e74c3c;
+      background-color: #fde8e8;
+      border: 1px solid #f5c6cb;
+    }
+    
+    .success-message {
+      color: #28a745;
+      background-color: #e8f5e9;
+      border: 1px solid #c3e6cb;
+    }
+    
+    .login-link {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #666;
+    }
+    
+    .login-link a {
+      color: #39638d;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+    
+    .icon-input {
+      position: relative;
+    }
+    
+    .icon-input i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #39638d;
+    }
+    
+    .icon-input input {
+      padding-left: 40px;
+    }
+    
+    .password-strength {
+      margin-top: 5px;
+      font-size: 12px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="register-container">
+    <img src="icon.png" alt="Admin Logo" class="logo">
+    <h2>Register Admin</h2>
+
+    <form id="registerForm">
+      <div class="input-group icon-input">
+        <i class="fas fa-envelope"></i>
+        <input type="email" id="email" placeholder="Email" required>
+      </div>
+
+      <div class="input-group icon-input">
+        <i class="fas fa-lock"></i>
+        <input type="password" id="password" placeholder="Password (min. 6 karakter)" required>
+        <div class="password-strength">Password harus minimal 6 karakter</div>
+      </div>
+
+      <div id="message"></div>
+
+      <button type="submit">Register</button>
+    </form>
+
+    <div class="login-link">
+      Sudah punya akun? <a href="index.html">Login disini</a>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+
+  <!-- Konfigurasi Firebase -->
+  <script src="js/firebase.js"></script>
+
+  <script>
+    document.getElementById("registerForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      const messageElement = document.getElementById("message");
+
+      // Reset message styles
+      messageElement.className = '';
+      
+      firebase.auth().createUserWithEmailAndPassword(email, password)
+        .then((userCredential) => {
+          const user = userCredential.user;
+          messageElement.classList.add('success-message');
+          messageElement.innerText = "Registrasi berhasil! Akun admin telah dibuat untuk: " + user.email;
+          document.getElementById("registerForm").reset();
+        })
+        .catch((error) => {
+          messageElement.classList.add('error-message');
+          messageElement.innerText = error.message;
+        });
+    });
+
+    // Password strength indicator
+    document.getElementById("password").addEventListener('input', function() {
+      const password = this.value;
+      const strengthText = document.querySelector('.password-strength');
+      
+      if (password.length === 0) {
+        strengthText.textContent = 'Password harus minimal 6 karakter';
+      } else if (password.length < 6) {
+        strengthText.textContent = 'Password terlalu pendek (min. 6 karakter)';
+        strengthText.style.color = '#e74c3c';
+      } else {
+        strengthText.textContent = 'Password memenuhi syarat';
+        strengthText.style.color = '#28a745';
+      }
+    });
+  </script>
+</body>
+</html>
